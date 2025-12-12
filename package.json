@@ -1,0 +1,24 @@
+{
+  "name": "ecommerce-microservices",
+  "version": "1.0.0",
+  "description": "E-commerce Microservices Architecture",
+  "scripts": {
+    "start:all": "concurrently \"npm run start:gateway\" \"npm run start:user\" \"npm run start:product\" \"npm run start:order\" \"npm run start:payment\" \"npm run start:notification\" \"npm run start:admin\"",
+    "start:gateway": "cd api-gateway && node server.js",
+    "start:user": "cd user-service && node server.js",
+    "start:product": "cd product-service && node server.js",
+    "start:order": "cd order-service && node server.js",
+    "start:payment": "cd payment-service && node server.js",
+    "start:notification": "cd notification-service && node server.js",
+    "start:admin": "cd admin-service && node server.js",
+    "seed": "node seed.js",
+    "seed:clean": "rm user-service/data/user_service.db product-service/data/product_service.db order-service/data/order_service.db payment-service/data/payment_service.db notification-service/data/notification_service.db && npm run seed"
+  },
+  "keywords": ["microservices", "ecommerce", "api-gateway"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+

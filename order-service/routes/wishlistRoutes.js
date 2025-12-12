@@ -1,0 +1,12 @@
+const express = require('express');
+
+const router = express.Router();
+const wishlistController = require('../controllers/wishlistController');
+
+router.get('/:userId', wishlistController.listWishlists);
+router.post('/:userId', wishlistController.addToWishlist);
+router.delete('/:userId/:productId', wishlistController.removeFromWishlist);
+
+module.exports = router;
+
+
